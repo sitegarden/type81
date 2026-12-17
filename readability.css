@@ -44,3 +44,14 @@ input,select{font-size:16px;min-height:49px;border-color:#d8d0e8}
 @media(max-width:600px){header{min-height:64px;padding-inline:15px}.brand{font-size:27px}nav{gap:2px;font-size:16px}nav a{padding:8px 10px}main{padding:18px 15px 46px}.hero{padding:26px 20px;gap:12px}.hero p:not(.muted){font-size:17px}.panel{padding:20px 17px}.section{margin-top:23px}.grid,.atlas{gap:11px}.hero .actions,.t81-share .actions{display:grid;grid-template-columns:1fr}.result{padding:30px 15px}.result p{font-size:17px}.quiz .panel{padding:23px 14px}.choice-labels{gap:9px;font-size:17px}.choice-labels span{padding:10px 9px}.circle-choice::after{font-size:11px}.circle-choice{--dot:38px}.circle-choice:nth-child(2),.circle-choice:nth-child(4){--dot:29px}.circle-choice:nth-child(3){--dot:20px}.quiz .actions{margin-top:15px}.quiz .actions .muted{font-size:14px}.typecard{padding:15px 12px;min-height:140px}.typecard strong{font-size:27px}.typecard small{font-size:15px}.typecard small.muted{font-size:13px}.t81-intro{grid-template-columns:1fr}.t81-sample{padding:16px;min-width:0}.t81-axis-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.t81-scale article{padding:13px}.t81-scale p{font-size:15px}.t81-scale h3{font-size:16px}.filters input{min-width:100%;width:100%}.filters select{flex:1}.t81-share-preview{font-size:16px}}
 @media(max-width:350px){main{padding-inline:10px}.typecard{padding:12px 9px}.choice-labels{font-size:16px}.circle-choice{--dot:32px}.circle-choice:nth-child(2),.circle-choice:nth-child(4){--dot:25px}.circle-choice::after{font-size:10px}.t81-scale article{padding:10px}.brand{font-size:24px}nav a{padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media (max-width: 600px) {
+  .mosaic {
+    width: 100%;
+    max-width: 220px;
+    margin: 12px auto;
+  }
+  .mosaic i {
+    width: 100%;
+    aspect-ratio: 1;
+  }
+}
