@@ -3,7 +3,7 @@
   'use strict';
   const root = document.querySelector('#app');
   if (!root || typeof axes === 'undefined' || typeof types === 'undefined' || typeof name !== 'function') return;
-  const scaleNames = ['左に近い','やや左','中間','やや右','右に近い'];
+  const scaleNames = ['左端','やや左','中間','やや右','右端'];
   const examples = {
     E:'話し合いや共同作業からアイデアが生まれることがある。',B:'人と相談する時間と、一人で集中する時間を使い分ける。',I:'一人で整理してから考えを共有する方が取り組みやすいことがある。',
     S:'手元の資料や実際の経験を使って、具体的な手順を考える。',A:'実際に試しながら、新しいアイデアや改善案も考える。',N:'まだ形になっていない企画や、別の可能性を考えることを楽しむ。',
@@ -47,7 +47,7 @@
     const plain=`${t}｜${name(t)}\n#TYPE81 ${url}`;
     const share=make('section','section panel t81-share',`<div class="t81-kicker">SHARE YOUR TYPE</div><h2>タイプをシェアする</h2><p>プロフィールに入れたり、友達に送ったりしてみよう。</p><div class="t81-share-preview"></div><div class="actions"><button type="button" data-copy="profile">タイプ名をコピー</button><button type="button" class="secondary" data-copy="full">リンク付きでコピー</button><a class="btn secondary" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(`${t}｜${name(t)}\n#TYPE81`)}&amp;url=${encodeURIComponent(url)}">Xでシェア</a></div><p class="muted t81-share-status" role="status"></p>`);
     share.querySelector('.t81-share-preview').textContent=`${t}｜${name(t)}\nTYPE 81`;
-    scale.after(share);
+    scale.after(share);result.nextElementSibling.nextElementSibling.nextElementSibling?.classList.contains("grid")&&share.nextElementSibling.remove();
     const status=share.querySelector('.t81-share-status');
     share.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{const value=btn.dataset.copy==='profile'?`${t}｜${name(t)} / TYPE 81`:plain;const existing=share.querySelector('textarea');if(existing)existing.remove();try{if(!navigator.clipboard)throw Error('clipboard unavailable');await navigator.clipboard.writeText(value);status.textContent='コピーしました。';}catch{const field=document.createElement('textarea');field.className='t81-manual-copy';field.value=value;field.readOnly=true;field.rows=3;field.setAttribute('aria-label','コピー用テキスト');status.after(field);field.focus();field.select();status.textContent='自動コピーできなかったため、下の文章を手動でコピーしてください。';}}));
     const related=make('section','section panel',`<h2>1文字違いのタイプ</h2><p>4つの軸のうち、1つだけ違う8タイプ。どの文字で印象が変わるか比べてみよう。</p><div class="t81-related">${axes.flatMap((a,i)=>a.letters.filter(l=>l!==t[i]).map(l=>card(t.slice(0,i)+l+t.slice(i+1),`${a.name} ${t[i]} → ${l}`))).join('')}</div>`);
@@ -63,3 +63,4 @@
   new MutationObserver(()=>{if(location.hash==='#quiz')quizExtras();}).observe(root,{childList:true});
   enhance();
 })();
+
