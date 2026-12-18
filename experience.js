@@ -17,14 +17,14 @@
     if(root.querySelector('.t81-intro')) return;
     const hero=root.querySelector('.hero');if(!hero)return;
     const sample=last&&types.includes(last.type)?last.type:'EATD';
-    const panel=make('section','section panel t81-intro',`<div><div class="t81-kicker">MY PERSONALITY</div><h2>自分のタイプを、4文字で。</h2><p>診断したら、プロフィールに書いたり、友達とタイプを見せ合ったり。81通りの中から、自分に近い組み合わせを見つけよう。</p><a href="#atlas" class="btn secondary">タイプを探す</a></div><a class="t81-sample" href="${typeLink(sample)}"><span>${last?'前回のタイプ':'タイプの一例'}</span><strong>${sample}</strong><span>${name(sample)}</span></a>`);
+    const panel=make('section','section panel t81-intro',`<div><div class="t81-kicker">MY PERSONALITY</div><h2>自分のタイプを、4文字で。</h2><p>人と話すと元気になる。でも、考えは一人でまとめたい。そんな場面ごとの違いも、結果の内訳から読み取れます。</p><a href="#atlas" class="btn secondary">タイプを探す</a></div><a class="t81-sample" href="${typeLink(sample)}"><span>${last?'前回のタイプ':'タイプの一例'}</span><strong>${sample}</strong><span>${name(sample)}</span></a>`);
     hero.after(panel);
     const start=root.querySelector('#start');if(start){start.setAttribute('aria-describedby','t81-quiz-note');const note=hero.querySelector('.muted');if(note)note.id='t81-quiz-note';}
   }
   function quizExtras(){
     const quiz=root.querySelector('.quiz');if(!quiz)return;
     quiz.querySelectorAll('.circle-choice').forEach((btn,i)=>{btn.dataset.scale=scaleNames[i];});
-    const progress=quiz.querySelector('.progress');if(progress){progress.setAttribute('role','progressbar');progress.setAttribute('aria-label','診断の進行状況');progress.setAttribute('aria-valuemin','0');progress.setAttribute('aria-valuemax','24');progress.setAttribute('aria-valuenow',String(answers.filter(v=>v!==null).length));}
+    const progress=quiz.querySelector('.progress');if(progress){progress.setAttribute('role','progressbar');progress.setAttribute('aria-label','診断の進行状況');progress.setAttribute('aria-valuemin','0');progress.setAttribute('aria-valuemax',String(items.length));progress.setAttribute('aria-valuenow',String(answers.filter(v=>v!==null).length));}
   }
   function atlasExtras(){
     if(root.querySelector('.t81-axis-filters'))return;
@@ -63,4 +63,5 @@
   new MutationObserver(()=>{if(location.hash==='#quiz')quizExtras();}).observe(root,{childList:true});
   enhance();
 })();
+
 
